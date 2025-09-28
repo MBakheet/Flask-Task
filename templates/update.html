@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block body %}
+<div style="width: 100%; text-align: center; margin-top: 30px;">
+    <h1>Update Task</h1>
+    <form action="/update/{{ task.id }}" method="POST" style="display: inline-block; text-align: center;">
+        <input type="text" name="content" id="content" value="{{ task.content }}">
+        <input type="submit" value="Update Task">
+    </form>
+</div>
+{% endblock %}

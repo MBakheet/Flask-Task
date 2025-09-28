@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block head %}
+<style>
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start; 
+        min-height: 100vh; 
+        margin: 0;
+        font-family: Arial, sans-serif;
+    }
+    .content {
+        text-align: center; 
+        margin-top: 30px;  
+    }
+    table {
+        margin: 20px auto;
+        border-collapse: collapse;
+        width: 60%;
+    }
+    th, td {
+        padding: 10px;
+        border: 1px solid #333;
+    }
+    form {
+        margin-top: 20px;
+    }
+    input[type="text"] {
+        padding: 8px;
+        width: 250px;
+    }
+    input[type="submit"] {
+        padding: 8px 15px;
+        cursor: pointer;
+    }
+</style>
+{% endblock%}
+
+{% block body %}
+<div class="content">
+    <h1>Task Master</h1>
+    {% if tasks|length <1 %}
+    <h4 style="text-align: center;">No Tasks</h4>
+    {% else %}
+    <table>
+        <tr>
+            <th>Task</th>
+            <th>Added</th>
+            <th>Action</th>
+        </tr>
+        {% for task in tasks %}
+        <tr>
+            <td>{{ task.content }}</td>
+            <td>{{ task.date_created.date() }}</td>
+            <td>
+                <a href="/delete/{{task.id}}">Delete</a>
+                <br>
+                <a href="/update/{{task.id}}">Update</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+{% endif %}
+    <form action="/" method="POST">
+        <input type="text" name="content" id="content" placeholder="Enter a task">
+        <input type="submit" value="Add Task">
+    </form>
+</div>
+{% endblock %}
